@@ -1,0 +1,73 @@
+================================================================================
+第一个不可行样本 (索引 0)
+================================================================================
+
+错误原因: 优先级冲突: Job 4 Op 0 在 86 结束, Op 1 在 85 开始
+
+================================================================================
+INPUT:
+================================================================================
+Give a detailed solution to tackle the Flexible Job Shop Scheduling problem, focusing on optimizing the makespan. Schedule for 8 Jobs across 5 Machines; each job has 3 operations, and every operation can run on one of several machines.
+
+Operations are non‑preemptive and must follow job order.
+
+Problem:
+
+Job 0:
+  Operation 0 can be done on: Machine 4 (102 mins), Machine 0 (197 mins), Machine 3 (118 mins).
+  Operation 1 can be done on: Machine 4 (171 mins), Machine 2 (81 mins).
+  Operation 2 can be done on: Machine 3 (181 mins), Machine 0 (112 mins), Machine 4 (193 mins), Machine 1 (75 mins).
+
+Job 1:
+  Operation 0 can be done on: Machine 4 (136 mins), Machine 0 (69 mins).
+  Operation 1 can be done on: Machine 2 (150 mins), Machine 4 (19 mins), Machine 3 (29 mins).
+  Operation 2 can be done on: Machine 2 (130 mins), Machine 3 (37 mins), Machine 0 (138 mins), Machine 4 (28 mins).
+
+Job 2:
+  Operation 0 can be done on: Machine 3 (87 mins), Machine 2 (147 mins), Machine 4 (29 mins).
+  Operation 1 can be done on: Machine 3 (161 mins), Machine 1 (132 mins).
+  Operation 2 can be done on: Machine 0 (145 mins), Machine 1 (71 mins), Machine 3 (121 mins).
+
+Job 3:
+  Operation 0 can be done on: Machine 3 (84 mins), Machine 0 (117 mins), Machine 1 (170 mins).
+  Operation 1 can be done on: Machine 0 (29 mins), Machine 4 (90 mins), Machine 3 (173 mins), Machine 2 (162 mins).
+  Operation 2 can be done on: Machine 1 (74 mins), Machine 4 (81 mins).
+
+Job 4:
+  Operation 0 can be done on: Machine 2 (86 mins), Machine 4 (25 mins), Machine 3 (16 mins).
+  Operation 1 can be done on: Machine 3 (58 mins), Machine 2 (185 mins).
+  Operation 2 can be done on: Machine 3 (59 mins), Machine 4 (172 mins), Machine 1 (82 mins), Machine 0 (70 mins).
+
+Job 5:
+  Operation 0 can be done on: Machine 0 (15 mins), Machine 1 (56 mins), Machine 2 (141 mins), Machine 4 (24 mins).
+  Operation 1 can be done on: Machine 1 (35 mins), Machine 4 (62 mins), Machine 2 (145 mins).
+  Operation 2 can be done on: Machine 3 (137 mins), Machine 0 (80 mins), Machine 4 (147 mins).
+
+Job 6:
+  Operation 0 can be done on: Machine 4 (137 mins), Machine 1 (180 mins).
+  Operation 1 can be done on: Machine 0 (177 mins), Machine 4 (109 mins).
+  Operation 2 can be done on: Machine 0 (17 mins), Machine 1 (172 mins).
+
+Job 7:
+  Operation 0 can be done on: Machine 0 (66 mins), Machine 2 (158 mins).
+  Operation 1 can be done on: Machine 3 (175 mins), Machine 4 (167 mins), Machine 1 (122 mins), Machine 0 (121 mins).
+  Operation 2 can be done on: Machine 0 (154 mins), Machine 3 (158 mins).
+
+Return the schedule **as JSON only**. It must map each 'job_i' to a list of objects {'operation_id','machine','start','end'}. Do not output anything else.
+
+================================================================================
+OUTPUT:
+================================================================================
+{"job_2":[{"operation_id":0,"machine":4,"start":0,"end":29},{"operation_id":1,"machine":3,"start":143,"end":304},{"operation_id":2,"machine":1,"start":370,"end":441}],"job_3":[{"operation_id":0,"machine":3,"start":0,"end":84},{"operation_id":1,"machine":0,"start":135,"end":164},{"operation_id":2,"machine":1,"start":213,"end":287}],"job_4":[{"operation_id":0,"machine":2,"start":0,"end":86},{"operation_id":1,"machine":3,"start":85,"end":143},{"operation_id":2,"machine":0,"start":164,"end":234}],"job_5":[{"operation_id":0,"machine":1,"start":0,"end":56},{"operation_id":1,"machine":1,"start":56,"end":91},{"operation_id":2,"machine":3,"start":304,"end":441}],"job_7":[{"operation_id":0,"machine":0,"start":0,"end":66},{"operation_id":1,"machine":1,"start":91,"end":213},{"operation_id":2,"machine":0,"start":234,"end":388}],"job_0":[{"operation_id":0,"machine":4,"start":29,"end":131},{"operation_id":1,"machine":2,"start":131,"end":212},{"operation_id":2,"machine":1,"start":295,"end":370}],"job_1":[{"operation_id":0,"machine":0,"start":66,"end":135},{"operation_id":1,"machine":4,"start":268,"end":287},{"operation_id":2,"machine":2,"start":287,"end":417}],"job_6":[{"operation_id":0,"machine":4,"start":131,"end":268},{"operation_id":1,"machine":4,"start":287,"end":396},{"operation_id":2,"machine":0,"start":396,"end":413}]}
+
+================================================================================
+错误详细分析:
+================================================================================
+
+Job 4 的调度:
+  Op 0: 机器2 [0-86] 时长 86
+  Op 1: 机器3 [85-143] 时长 58
+  Op 2: 机器0 [164-234] 时长 70
+
+问题: Op 1 在时间 85 开始，但 Op 0 在时间 86 才结束。
+      这违反了优先级约束：操作必须按顺序执行，后一个操作必须在前一个操作结束后才能开始。
